@@ -10,7 +10,7 @@ extends Control
 
 var can_charge : bool = true
 var charging : bool = false 
-var ui_fade_speed := 0.33
+var ui_fade_speed := 0.25
 
 func _ready() -> void:
 	EventBus.connect("action_timer_begin", begin_action)

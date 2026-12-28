@@ -50,10 +50,6 @@ enabled=PackedStringArray("res://addons/limbo_console/plugin.cfg")
 
 import/blender/enabled=false
 
-[global_group]
-
-enemies=""
-
 [input]
 
 console={

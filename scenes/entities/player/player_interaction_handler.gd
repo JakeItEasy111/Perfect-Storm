@@ -19,11 +19,14 @@ func PickupNearestItem() -> void:
 			nearestItem = item
 	
 	if (nearestItem != null):
-		nearestItem.queue_free()
-		NearbyBodies.remove_at(NearbyBodies.find(nearestItem))
+		AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.ITEM_PICKUP)
+		
 		var itemPrefab := nearestItem.scene_file_path
 		for key : String in ItemTypes.keys():
 			if(ItemTypes[key].WorldPrefab != null and ItemTypes[key].WorldPrefab.resource_path == itemPrefab):
+				if not InventoryHandler.CheckForSpace(ItemTypes[key]):
+					return 
+				
 				print("Picked up Item: " + ItemTypes[key].ItemName) 
 				match ItemTypes[key].Type: #add to artifacts 
 					ItemData.ITEM_TYPE.ARTIFACT:
@@ -32,8 +35,8 @@ func PickupNearestItem() -> void:
 						ItemTypes[key].use_item(Player.player)
 					ItemData.ITEM_TYPE.INVENTORY:
 						EventBus.on_item_picked_up.emit(ItemTypes[key]) #add to inventory 
-						AudioManager.play_audio(SoundEffect.SOUND_EFFECT_TYPE.ITEM_PICKUP)
-				return 
+		nearestItem.queue_free()
+		NearbyBodies.remove_at(NearbyBodies.find(nearestItem))
 		
 func OnOnjectEnteredArea(body: Node3D) -> void:
 	if(body is InteractibleItem):
