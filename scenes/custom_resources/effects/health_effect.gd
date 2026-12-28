@@ -8,6 +8,7 @@ extends Effect
 func execute(target: Node) -> void:
 	if target is Player:
 		if flat:
+			print("Healed for" + str(amount))
 			target.health_component.heal_flat(amount)
 		else:
 			target.health_component.heal_percent(amount)

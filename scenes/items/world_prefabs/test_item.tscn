@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://cdpxuqie2rs7e"]
+[gd_scene format=4 uid="uid://cdpxuqie2rs7e"]
 
 [ext_resource type="Script" uid="uid://cgws83agneyi7" path="res://scenes/items/interactible_item.gd" id="1_lx85d"]
 [ext_resource type="Shader" uid="uid://nrvhux70hxlu" path="res://shaders/spatial_pixelation.gdshader" id="2_uxrkd"]
@@ -33,25 +33,25 @@ shader_parameter/opacity = 1.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_v2q13"]
 size = Vector3(0.5, 0.5, 0.5)
 
-[node name="test_item" type="RigidBody3D" node_paths=PackedStringArray("ItemHighlightMesh")]
+[node name="test_item" type="RigidBody3D" unique_id=1550424609 node_paths=PackedStringArray("ItemHighlightMesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0806103, -0.333357, 0)
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_lx85d")
 ItemHighlightMesh = NodePath("MeshInstance3D/Outline")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=982603267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26737, 0)
 mesh = SubResource("BoxMesh_q7yqv")
 
-[node name="Outline" type="MeshInstance3D" parent="MeshInstance3D"]
+[node name="Outline" type="MeshInstance3D" parent="MeshInstance3D" unique_id=676905845]
 transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)
 visible = false
 cast_shadow = 0
 mesh = SubResource("ArrayMesh_gmuod")
 surface_material_override/0 = SubResource("StandardMaterial3D_8qwh5")
 
-[node name="Mask" type="MeshInstance3D" parent="."]
+[node name="Mask" type="MeshInstance3D" parent="." unique_id=1373781039]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.26737, 0)
 material_override = SubResource("ShaderMaterial_k0she")
 transparency = 1.0
@@ -59,6 +59,6 @@ cast_shadow = 0
 ignore_occlusion_culling = true
 mesh = SubResource("BoxMesh_q7yqv")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=513494613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.281928, 0)
 shape = SubResource("BoxShape3D_v2q13")

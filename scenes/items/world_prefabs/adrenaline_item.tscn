@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://dlt6codyfktr8"]
+[gd_scene format=4 uid="uid://dlt6codyfktr8"]
 
 [ext_resource type="Script" uid="uid://cgws83agneyi7" path="res://scenes/items/interactible_item.gd" id="1_46fsf"]
 [ext_resource type="PackedScene" uid="uid://dlgg10gs2ba7i" path="res://assets/items/models/adrenaline_model.tscn" id="2_7gbhi"]
@@ -23,23 +23,21 @@ _surfaces = [{
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 
-[node name="AdrenalineItem" type="RigidBody3D" node_paths=PackedStringArray("ItemHighlightMesh")]
+[node name="AdrenalineItem" type="RigidBody3D" unique_id=394128497 node_paths=PackedStringArray("ItemHighlightMesh")]
 collision_layer = 2
 collision_mask = 3
 linear_damp = 1.0
 script = ExtResource("1_46fsf")
 ItemHighlightMesh = NodePath("Model/Outline")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1993531409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("BoxShape3D_nrp7x")
 
-[node name="Model" parent="." instance=ExtResource("2_7gbhi")]
-skeleton = NodePath("")
+[node name="Model" parent="." unique_id=1846641899 instance=ExtResource("2_7gbhi")]
 
-[node name="Outline" type="MeshInstance3D" parent="Model"]
+[node name="Outline" type="MeshInstance3D" parent="Model" unique_id=23071724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0456817, 0, 0)
 visible = false
 mesh = SubResource("ArrayMesh_fk76e")
-skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_iplan")

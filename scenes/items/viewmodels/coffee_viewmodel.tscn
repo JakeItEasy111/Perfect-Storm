@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://ddk82takxii8l"]
+[gd_scene format=3 uid="uid://ddk82takxii8l"]
 
 [ext_resource type="PackedScene" uid="uid://df5pg7dg5rsju" path="res://assets/placeholder/Polybucks Coffee/coffee_model.tscn" id="1_b7sd3"]
 
-[node name="CoffeeItem" type="Node3D"]
+[node name="CoffeeItem" type="Node3D" unique_id=1203428354]
 
-[node name="CoffeePolybucks" parent="." instance=ExtResource("1_b7sd3")]
+[node name="CoffeePolybucks" parent="." unique_id=899251590 instance=ExtResource("1_b7sd3")]

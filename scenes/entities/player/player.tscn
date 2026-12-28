@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dc63egb7vfe03"]
+[gd_scene format=3 uid="uid://dc63egb7vfe03"]
 
 [ext_resource type="Script" uid="uid://di46u7eu1edbu" path="res://scenes/entities/player/player.gd" id="1_scu18"]
 [ext_resource type="Resource" uid="uid://o4stqua285h0" path="res://scenes/entities/player/stats/movement_speed.tres" id="2_bj7e2"]
@@ -16,50 +16,50 @@ height = 1.75
 [sub_resource type="SphereShape3D" id="SphereShape3D_is3fp"]
 radius = 2.0
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("health_component", "equipment_component", "status_handler_component") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1995885674 node_paths=PackedStringArray("health_component", "equipment_component", "status_handler_component") groups=["player"]]
 script = ExtResource("1_scu18")
 movement_speed = ExtResource("2_bj7e2")
 health_component = NodePath("HealthComponent")
 equipment_component = NodePath("Head/SubViewportContainer/SubViewport/EquipCam/EquipmentComponent")
 status_handler_component = NodePath("StatusHandler")
 
-[node name="PlayerCollisionShape" type="CollisionShape3D" parent="."]
+[node name="PlayerCollisionShape" type="CollisionShape3D" parent="." unique_id=156998512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("CapsuleShape3D_bnonn")
 
-[node name="ColAboveDetectRay" type="RayCast3D" parent="."]
+[node name="ColAboveDetectRay" type="RayCast3D" parent="." unique_id=2124640894]
 transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, -1, 0)
 target_position = Vector3(0, -2, 0)
 debug_shape_custom_color = Color(1, 0, 0, 1)
 debug_shape_thickness = 3
 
-[node name="StairsBelowRaycast3D" type="RayCast3D" parent="."]
+[node name="StairsBelowRaycast3D" type="RayCast3D" parent="." unique_id=336248580]
 transform = Transform3D(1, 0, 0, 0, 1, -3.55271e-15, 0, 3.55271e-15, 1, 0.000877023, -1, 0.00293314)
 target_position = Vector3(0, -0.75, 0)
 
-[node name="StairsAheadRaycast3D" type="RayCast3D" parent="."]
+[node name="StairsAheadRaycast3D" type="RayCast3D" parent="." unique_id=2014047677]
 transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0.000877023, -0.451593, -0.797067)
 target_position = Vector3(0, 0.55, 0)
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=1478537997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
-[node name="InteractionHandler" type="Area3D" parent="Head"]
+[node name="InteractionHandler" type="Area3D" parent="Head" unique_id=198502407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("3_oriau")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/InteractionHandler"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/InteractionHandler" unique_id=1096522038]
 shape = SubResource("SphereShape3D_is3fp")
 debug_color = Color(0.658154, 0.515216, 0.0374781, 0.42)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1115430178]
 unique_name_in_owner = true
 cull_mask = 1048573
 current = true
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Head"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head" unique_id=233669310]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -67,34 +67,34 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="Head/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="Head/SubViewportContainer" unique_id=1422847588]
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="EquipCam" type="Camera3D" parent="Head/SubViewportContainer/SubViewport"]
+[node name="EquipCam" type="Camera3D" parent="Head/SubViewportContainer/SubViewport" unique_id=785698171]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00323367, 0.8, -0.0133681)
 cull_mask = 3
 
-[node name="EquipmentComponent" parent="Head/SubViewportContainer/SubViewport/EquipCam" instance=ExtResource("4_momwo")]
+[node name="EquipmentComponent" parent="Head/SubViewportContainer/SubViewport/EquipCam" unique_id=1372153796 instance=ExtResource("4_momwo")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.210902, -0.165546, -0.262134)
 
-[node name="Arms" parent="Head/SubViewportContainer/SubViewport/EquipCam" instance=ExtResource("2_gf3du")]
+[node name="Arms" parent="Head/SubViewportContainer/SubViewport/EquipCam" unique_id=1257842573 instance=ExtResource("2_gf3du")]
 unique_name_in_owner = true
 transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, -0.035, -2.2, 0.070878)
 visible = false
 
-[node name="HealthComponent" parent="." instance=ExtResource("6_08ryp")]
+[node name="HealthComponent" parent="." unique_id=2048726169 instance=ExtResource("6_08ryp")]
 
-[node name="StatusHandler" parent="." node_paths=PackedStringArray("status_owner") instance=ExtResource("6_8akj5")]
+[node name="StatusHandler" parent="." unique_id=1762347757 node_paths=PackedStringArray("status_owner") instance=ExtResource("6_8akj5")]
 status_owner = NodePath("..")
 
-[node name="GroundPos" type="Marker3D" parent="."]
+[node name="GroundPos" type="Marker3D" parent="." unique_id=243031095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
 
-[node name="EffectManager" parent="." node_paths=PackedStringArray("effect_holder") instance=ExtResource("8_5sj0x")]
+[node name="EffectManager" parent="." unique_id=60005132 node_paths=PackedStringArray("effect_holder") instance=ExtResource("8_5sj0x")]
 effect_holder = NodePath("..")
 trigger_lists = Dictionary[int, Array]({
 0: [],
@@ -110,7 +110,7 @@ trigger_lists = Dictionary[int, Array]({
 10: []
 })
 
-[node name="ItemEffectManager" parent="." node_paths=PackedStringArray("effect_manager") instance=ExtResource("9_ovg4i")]
+[node name="ItemEffectManager" parent="." unique_id=1816709229 node_paths=PackedStringArray("effect_manager") instance=ExtResource("9_ovg4i")]
 effect_manager = NodePath("../EffectManager")
 
 [connection signal="pda_use" from="." to="Head/SubViewportContainer/SubViewport/EquipCam/Arms" method="_on_player_pda_use"]

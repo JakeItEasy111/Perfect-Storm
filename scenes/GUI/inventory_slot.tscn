@@ -1,6 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://dbw117jr1a2fb"]
+[gd_scene format=3 uid="uid://dbw117jr1a2fb"]
 
 [ext_resource type="Script" uid="uid://dcgl42ei7oui4" path="res://scenes/GUI/inventory_slot.gd" id="1_a8c6k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drvje"]
+content_margin_left = 60.0
+content_margin_top = 60.0
+content_margin_right = 60.0
+content_margin_bottom = 60.0
+bg_color = Color(0.233843, 0.598267, 0.783043, 1)
+border_width_top = 50
+border_color = Color(0.372081, 0.916603, 0.889327, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.014, 0.014, 0.014, 0.206)
+shadow_size = 10
+shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8cau"]
 content_margin_left = 60.0
@@ -22,34 +39,17 @@ shadow_color = Color(0.014, 0.014, 0.014, 0.206)
 shadow_size = 10
 shadow_offset = Vector2(2, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drvje"]
-content_margin_left = 60.0
-content_margin_top = 60.0
-content_margin_right = 60.0
-content_margin_bottom = 60.0
-bg_color = Color(0.233843, 0.598267, 0.783043, 1)
-border_width_top = 50
-border_color = Color(0.372081, 0.916603, 0.889327, 1)
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-shadow_color = Color(0.014, 0.014, 0.014, 0.206)
-shadow_size = 10
-shadow_offset = Vector2(2, 2)
-
-[node name="InventorySlot" type="Button" node_paths=PackedStringArray("IconSlot")]
+[node name="InventorySlot" type="Button" unique_id=2052404905 node_paths=PackedStringArray("IconSlot")]
 offset_right = 128.0
 offset_bottom = 120.0
-theme_override_styles/focus = SubResource("StyleBoxFlat_a8cau")
-theme_override_styles/hover = SubResource("StyleBoxFlat_a8cau")
 theme_override_styles/normal = SubResource("StyleBoxFlat_drvje")
+theme_override_styles/hover = SubResource("StyleBoxFlat_a8cau")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a8cau")
 icon_alignment = 1
 script = ExtResource("1_a8c6k")
 IconSlot = NodePath("TextureRect")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1680899449]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,7 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 
-[node name="QuantityLabel" type="Label" parent="."]
+[node name="QuantityLabel" type="Label" parent="." unique_id=101073684]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0

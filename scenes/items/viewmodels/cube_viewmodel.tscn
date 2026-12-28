@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bs866e70gxptk"]
+[gd_scene format=3 uid="uid://bs866e70gxptk"]
 
 [ext_resource type="Shader" uid="uid://cofhyq16mrxl4" path="res://shaders/viewmodel_shader.gdshader" id="1_hgkr6"]
 
@@ -77,9 +77,9 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
-[node name="test_item" type="Node3D"]
+[node name="test_item" type="Node3D" unique_id=1104596676]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1597255397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26737, 0)
 mesh = SubResource("BoxMesh_q7yqv")
 surface_material_override/0 = SubResource("ShaderMaterial_26drh")

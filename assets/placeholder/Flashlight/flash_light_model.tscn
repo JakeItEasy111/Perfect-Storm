@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://ctp1ugenojrgf"]
+[gd_scene format=4 uid="uid://ctp1ugenojrgf"]
 
 [ext_resource type="Texture2D" uid="uid://bpqhb6738peaw" path="res://assets/placeholder/Flashlight/TEX_flashlight_64.png" id="1_f75ce"]
 
@@ -43,6 +43,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_n5jbb")
 
-[node name="FlashLightModel" type="MeshInstance3D"]
+[node name="FlashLightModel" type="MeshInstance3D" unique_id=596229423]
 transform = Transform3D(200, 0, 0, 0, -8.74228e-06, 200, 0, -200, -8.74228e-06, 0, 0, 0)
 mesh = SubResource("ArrayMesh_dljxi")

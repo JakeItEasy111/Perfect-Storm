@@ -1,17 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://cee3dc2duwavk"]
+[gd_scene format=3 uid="uid://cee3dc2duwavk"]
 
 [ext_resource type="Script" uid="uid://bfaat5kafc0ra" path="res://scenes/items/equipped_item_scripts/flashlight_equipment.gd" id="1_cua5m"]
 [ext_resource type="PackedScene" uid="uid://ctp1ugenojrgf" path="res://assets/placeholder/Flashlight/flash_light_model.tscn" id="2_6g6e3"]
 [ext_resource type="Texture2D" uid="uid://bty1o0qxc181f" path="res://assets/placeholder/Flashlight/light-64.png" id="3_6g6e3"]
 [ext_resource type="Texture2D" uid="uid://c74428p1267tm" path="res://assets/placeholder/Flashlight/flare-64-trans.png" id="4_6g6e3"]
 
-[node name="FlashlightItem" type="Node3D"]
+[node name="FlashlightItem" type="Node3D" unique_id=1523511736]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
 script = ExtResource("1_cua5m")
 
-[node name="FlashLightModel" parent="." instance=ExtResource("2_6g6e3")]
+[node name="FlashLightModel" parent="." unique_id=457185312 instance=ExtResource("2_6g6e3")]
 
-[node name="Light" type="SpotLight3D" parent="."]
+[node name="Light" type="SpotLight3D" parent="." unique_id=1264913268]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.037488, 0, 0)
 visible = false
 light_color = Color(0.777196, 0.837154, 0.830602, 1)
@@ -21,7 +21,7 @@ shadow_enabled = true
 spot_range = 15.0
 spot_angle = 30.0
 
-[node name="Flare" type="Sprite3D" parent="."]
+[node name="Flare" type="Sprite3D" parent="." unique_id=700917296]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22353, 0.0168763, -7.71376e-09)
 visible = false
 modulate = Color(1, 1, 1, 0.6)

@@ -41,7 +41,7 @@ func clear_effects(target, target_effects : Array[Effect]):
 func update_effects():
 	effect_list_updated.emit()
 
-func trigger_effects(context : EventContext):
+func trigger_effects(context : EventContext) -> void:
 	if context.target != effect_holder:
 		return 
 		

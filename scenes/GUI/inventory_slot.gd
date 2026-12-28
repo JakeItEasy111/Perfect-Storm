@@ -1,7 +1,7 @@
 extends Control
 class_name InventorySlot
 
-signal OnItemDropped(fromSlotID, toSlotID)
+signal OnItemDropped(fromSlotID : int, toSlotID : int)
 
 @export var IconSlot : TextureRect
 @onready var quantity_label: Label = $QuantityLabel
@@ -10,8 +10,8 @@ var InventorySlotID : int = -1
 var SlotFilled : bool = false
 var SlotData : ItemData
 var stack : int = 1
-
-func FillSlot(data: ItemData, stack_size : int):
+	
+func FillSlot(data: ItemData, stack_size : int) -> void:
 	SlotData = data
 	if(SlotData != null):
 		SlotFilled = true
@@ -42,15 +42,15 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	OnItemDropped.emit(data["ID"], InventorySlotID)
 
-func deplete_stack():
+func deplete_stack() -> void:
 	FillSlot(null, 1)
 
-func addQuantity(addedQuant : int):
+func addQuantity(addedQuant : int) -> void:
 	if stack + addedQuant <= SlotData.max_quantity:
 		stack += addedQuant
 		update_stack()
 #
-func decrementQuantity():
+func decrementQuantity() -> void:
 	stack -= 1
 	if stack <= 0:
 		deplete_stack()
@@ -58,7 +58,7 @@ func decrementQuantity():
 	else:
 		update_stack()
 
-func update_stack():
+func update_stack() -> void:
 	quantity_label.visible = stack > 1
 	quantity_label.text = str(stack)
 

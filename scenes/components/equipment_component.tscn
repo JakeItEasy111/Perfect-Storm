@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bv8fraojrdvf"]
+[gd_scene format=3 uid="uid://bv8fraojrdvf"]
 
 [ext_resource type="Script" uid="uid://ch25o7fyncuh" path="res://scenes/entities/player/equipment.gd" id="1_8oqwq"]
 
-[node name="EquipmentComponent" type="Marker3D"]
+[node name="EquipmentComponent" type="Marker3D" unique_id=1935052880]
 script = ExtResource("1_8oqwq")

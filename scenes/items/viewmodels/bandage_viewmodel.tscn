@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dampeabh6vet1"]
+[gd_scene format=3 uid="uid://dampeabh6vet1"]
 
 [ext_resource type="PackedScene" uid="uid://dr4uq4iw81uc1" path="res://assets/items/models/bandage_model.tscn" id="1_g8ce3"]
 
-[node name="BandageItem" type="Node3D"]
+[node name="BandageItem" type="Node3D" unique_id=2102518108]
 
-[node name="Model" parent="." instance=ExtResource("1_g8ce3")]
+[node name="Model" parent="." unique_id=2119610559 instance=ExtResource("1_g8ce3")]

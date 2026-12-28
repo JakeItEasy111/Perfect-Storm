@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://bg4j86to2gx1"]
+[gd_scene format=4 uid="uid://bg4j86to2gx1"]
 
 [ext_resource type="Script" uid="uid://cgws83agneyi7" path="res://scenes/items/interactible_item.gd" id="1_vdyit"]
 [ext_resource type="PackedScene" uid="uid://dr4uq4iw81uc1" path="res://assets/items/models/bandage_model.tscn" id="2_5y604"]
@@ -23,20 +23,19 @@ _surfaces = [{
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 
-[node name="BandageItem" type="RigidBody3D" node_paths=PackedStringArray("ItemHighlightMesh")]
+[node name="BandageItem" type="RigidBody3D" unique_id=365627622 node_paths=PackedStringArray("ItemHighlightMesh")]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_vdyit")
 ItemHighlightMesh = NodePath("Model/Outline")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=756028379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0524902, 0.15, 0)
 shape = SubResource("BoxShape3D_guj1i")
 
-[node name="Model" parent="." instance=ExtResource("2_5y604")]
+[node name="Model" parent="." unique_id=1092523675 instance=ExtResource("2_5y604")]
 
-[node name="Outline" type="MeshInstance3D" parent="Model"]
+[node name="Outline" type="MeshInstance3D" parent="Model" unique_id=303441191]
 visible = false
 mesh = SubResource("ArrayMesh_lx4jf")
-skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_xwgbx")

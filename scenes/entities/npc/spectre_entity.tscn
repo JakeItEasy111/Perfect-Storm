@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://dyich82es5gnv"]
+[gd_scene format=4 uid="uid://dyich82es5gnv"]
 
 [ext_resource type="Script" uid="uid://douc02j5qcjwi" path="res://scenes/entities/npc/spectre_entity.gd" id="1_ra16i"]
 [ext_resource type="Shader" uid="uid://nrvhux70hxlu" path="res://shaders/spatial_pixelation.gdshader" id="1_y5g7k"]
@@ -77,40 +77,38 @@ _data = {
 &"speen": SubResource("Animation_ra16i")
 }
 
-[node name="SpectreEntity" type="CharacterBody3D" groups=["enemies"]]
+[node name="SpectreEntity" type="CharacterBody3D" unique_id=1201925228 groups=["enemies"]]
 script = ExtResource("1_ra16i")
 
-[node name="Model" type="MeshInstance3D" parent="."]
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1684242301]
 mesh = SubResource("BoxMesh_a3o74")
 
-[node name="Pixelation" type="MeshInstance3D" parent="Model"]
+[node name="Pixelation" type="MeshInstance3D" parent="Model" unique_id=938162863]
 mesh = SubResource("ArrayMesh_t0udm")
 surface_material_override/0 = SubResource("ShaderMaterial_88ewa")
 
-[node name="Hitbox" type="Area3D" parent="."]
+[node name="Hitbox" type="Area3D" parent="." unique_id=1019630469]
 
-[node name="HitboxShape" type="CollisionShape3D" parent="Hitbox"]
+[node name="HitboxShape" type="CollisionShape3D" parent="Hitbox" unique_id=1527154232]
 shape = SubResource("SphereShape3D_y5g7k")
 
-[node name="ChaseRange" type="Area3D" parent="."]
+[node name="ChaseRange" type="Area3D" parent="." unique_id=1150711966]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ChaseRange"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChaseRange" unique_id=766536282]
 shape = SubResource("SphereShape3D_ra16i")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=812602212]
 target_desired_distance = 0.5
 path_height_offset = 0.1
 
-[node name="GroundOffset" type="CollisionShape3D" parent="."]
+[node name="GroundOffset" type="CollisionShape3D" parent="." unique_id=606518847]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
 shape = SubResource("SeparationRayShape3D_ra16i")
 
-[node name="StallTimer" type="Timer" parent="."]
+[node name="StallTimer" type="Timer" parent="." unique_id=132517718]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_t0udm")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1113120761]
+libraries/ = SubResource("AnimationLibrary_t0udm")
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_entered" from="ChaseRange" to="." method="_on_chase_range_body_entered"]

@@ -1,10 +1,13 @@
 extends CharacterBody3D
 class_name Player
 
-# signals 
-signal pda_use(is_closed) #sent to PDA
+# Signals 
+signal pda_use(is_closed : bool) #sent to PDA
 
-# constants
+# Statics   
+static var player : Player = null 
+
+#region Constants
 const WALK_SPEED : float = 2.5
 const SPRINT_SPEED : float = 5.0 
 const CROUCH_SPEED : float = 1.25
@@ -12,29 +15,34 @@ const JUMP_VELOCITY : float = 3.0
 const BOB_FREQ : float = 3.0
 const BOB_AMP : float = 0.08
 const MAX_STEP_HEIGHT : float = 0.5
+#endregion
 
+#region Physics variables 
 var look_sensitivity : float = 0.003 
 var direction : Vector3 = Vector3.ZERO
 var original_capsule_height : float = 1.75
 var original_head_pos : float = 0.8
 var _snapped_to_stairs_last_frame : bool = false
-var _last_frame_was_on_floor = -INF
+var _last_frame_was_on_floor := -INF
+#endregion 
 
-#sprint variables
+#region Sprint variables
 var sprint_drain_amount : int = 25
 var sprint_regen_amount : int = 15
 var sprint_time_on_screen : int = 2 #time the slider stays on screen after letting go of shift
 var sprint_fade_speed : int = 2 #how fast the slider fades off once the time on screen has elapsed
 var sprint_bar_timer  : int = 0
 var sprint_bar : TextureProgressBar
+#endregion
 
-# fov variables
+#region FOV variables 
 var fov : int = 60
 var fov_change : float = 1.25 
 var t_bob : float = 0.1
 var sway_degrees : int = 2
+#endregion 
 
-# flags
+#region Flags
 var sprinting : bool = false
 var crouching : bool = false
 var can_jump : bool = true
@@ -43,8 +51,9 @@ var can_crouch : bool = true
 var using_pda : bool = false
 var uncrouching : bool = false
 var can_play_footstep : bool = false  
+#endregion
 
-#nodes
+#region Nodes
 @onready var head : Node3D = $Head
 @onready var camera : Camera3D = %Camera3D
 @onready var equip_cam: Camera3D = %EquipCam
@@ -54,17 +63,18 @@ var can_play_footstep : bool = false
 @onready var stairs_below_raycast_3d : RayCast3D = $StairsBelowRaycast3D
 @onready var stairs_ahead_raycast_3d : RayCast3D = $StairsAheadRaycast3D
 @onready var ground_pos: Marker3D = $GroundPos
+#endregion 
 
-#stats
+# Stats
 @export var movement_speed : Stat 
 
-#components
+# Assignable Components
 @export var health_component : HealthComponent
 @export var equipment_component : EquipmentComponent
 @export var status_handler_component : StatusHandlerComponent
 
-func _ready():
-	Global.player = self 
+func _ready() -> void:
+	player = self 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	#current_speed = WALK_SPEED
 	movement_speed.base_value = WALK_SPEED
@@ -163,7 +173,7 @@ func _process(delta: float) -> void:
 			
 	else: # sprint bar handling 
 		if sprint_bar_timer > 0:
-			sprint_bar_timer = sprint_bar_timer - delta
+			sprint_bar_timer = int(sprint_bar_timer - delta)
 		if sprint_bar_timer <= 0: 
 			sprint_bar.tint_progress.a = sprint_bar.tint_progress.a - sprint_fade_speed * delta
 			
@@ -205,8 +215,8 @@ func _process(delta: float) -> void:
 		head.position.y = lerp(head.position.y, original_head_pos, delta * 2.0)  
 		
 	# fov
-	var velocity_clamp = clamp(velocity.length(), 0.5, SPRINT_SPEED * 1.5)
-	var target_fov = fov + (fov_change * velocity_clamp)
+	var velocity_clamp : float = clamp(velocity.length(), 0.5, SPRINT_SPEED * 1.5)
+	var target_fov : float = fov + (fov_change * velocity_clamp)
 	camera.fov = lerp(camera.fov, target_fov, delta * 2.0)
 	
 	# headbob
@@ -215,12 +225,12 @@ func _process(delta: float) -> void:
 	
 	equip_cam.global_transform = camera.global_transform
 
-func _headbob(time) -> Vector3:
-	var pos = Vector3.ZERO
+func _headbob(time : float) -> Vector3:
+	var pos : Vector3 = Vector3.ZERO
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP #scale w/ health when implemented
 	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
 	
-	var low_pos = BOB_AMP - 0.06
+	var low_pos : float = BOB_AMP - 0.06
 	if pos.y > -low_pos:
 		can_play_footstep = true
 	
@@ -229,26 +239,27 @@ func _headbob(time) -> Vector3:
 		AudioManager.play_3d_audio_at_location(ground_pos, SoundEffect.SOUND_EFFECT_TYPE.FOOTSTEP_CONCRETE)
 	return pos
 
+#region Stair Handling
 func is_surface_too_steep(normal : Vector3) -> bool:
 		return normal.angle_to(Vector3.UP) > self.floor_max_angle
 
-func _run_body_test_motion(from : Transform3D, motion : Vector3, result = null) -> bool:
+func _run_body_test_motion(from : Transform3D, motion : Vector3, result : PhysicsTestMotionResult3D = null) -> bool:
 	if not result: result = PhysicsTestMotionResult3D.new()
-	var params = PhysicsTestMotionParameters3D.new()
+	var params := PhysicsTestMotionParameters3D.new()
 	params.from = from
 	params.motion = motion
 	return PhysicsServer3D.body_test_motion(self.get_rid(), params, result)
 
-func _snap_up_stairs_check(delta) -> bool: 
+func _snap_up_stairs_check(delta : float) -> bool: 
 	if not is_on_floor() and not _snapped_to_stairs_last_frame: return false
-	var expected_move_motion = self.velocity * Vector3(1, 0, 1) * delta
-	var step_pos_with_clearance = self.global_transform.translated(expected_move_motion + Vector3(0, MAX_STEP_HEIGHT * 2, 0))
+	var expected_move_motion : Vector3 = self.velocity * Vector3(1, 0, 1) * delta
+	var step_pos_with_clearance := self.global_transform.translated(expected_move_motion + Vector3(0, MAX_STEP_HEIGHT * 2, 0))
 	# Run test above the pos we expect to move to with clearance above to ensure ample room for player
 	# If it hits a step <= MAX_STEP_HEIGHT, we can move player on top of step 
-	var down_check_result = PhysicsTestMotionResult3D.new()
+	var down_check_result := PhysicsTestMotionResult3D.new()
 	if(_run_body_test_motion(step_pos_with_clearance, Vector3(0, -MAX_STEP_HEIGHT*2, 0), down_check_result)
 	and (down_check_result.get_collider().is_class("StaticBody3D") or down_check_result.get_collider().is_class("CSGShape3D"))):
-			var step_height = ((step_pos_with_clearance.origin + down_check_result.get_travel()) - self.global_position).y
+			var step_height : float = ((step_pos_with_clearance.origin + down_check_result.get_travel()) - self.global_position).y
 			# Step height <= 0.01 prevents some physics weirdness
 			# As the normal character controller can handle step ups of 0.1 
 			if step_height > MAX_STEP_HEIGHT or step_height <= 0.01 or (down_check_result.get_collision_point() - self.global_position).y > MAX_STEP_HEIGHT: return false 
@@ -264,23 +275,24 @@ func _snap_up_stairs_check(delta) -> bool:
 func _snap_down_to_stairs_check() -> void:
 	var did_snap := false
 	var floor_below : bool = stairs_below_raycast_3d.is_colliding() and not is_surface_too_steep(stairs_below_raycast_3d.get_collision_normal())
-	var was_on_floor_last_frame = Engine.get_physics_frames() - _last_frame_was_on_floor == 1
+	var was_on_floor_last_frame : bool = Engine.get_physics_frames() - _last_frame_was_on_floor == 1
 	if not is_on_floor() and velocity.y <= 0 and (was_on_floor_last_frame or _snapped_to_stairs_last_frame) and floor_below:
-		var body_test_result = PhysicsTestMotionResult3D.new()
+		var body_test_result := PhysicsTestMotionResult3D.new()
 		if _run_body_test_motion(self.global_transform, Vector3(0, -MAX_STEP_HEIGHT, 0), body_test_result):
-			var translate_y = body_test_result.get_travel().y
+			var translate_y : float = body_test_result.get_travel().y
 			self.position.y += translate_y
 			apply_floor_snap()
 			did_snap = true
 	_snapped_to_stairs_last_frame = did_snap
+#endregion
 
 func _on_health_component_died() -> void:
 	get_tree().quit()
 	
-func update_items(item): #trigger item effects 
+func update_items(item : ItemData) -> void: #trigger item effects 
 	pass
 	
-func cancel_crouch():
+func cancel_crouch() -> void:
 	movement_speed.base_value = WALK_SPEED
 	crouching = false
 	can_sprint = true

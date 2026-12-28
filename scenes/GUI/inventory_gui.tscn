@@ -1,13 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://3v68n1le386n"]
+[gd_scene format=3 uid="uid://3v68n1le386n"]
 
 [ext_resource type="Script" uid="uid://d5nau7mp8fvm" path="res://scenes/GUI/inventory_handler.gd" id="1_ae3jl"]
-[ext_resource type="Texture2D" uid="uid://cqsfl1hvl8111" path="res://assets/UI/temp_frutaero_bg_2.jpg" id="2_a6si2"]
 [ext_resource type="Texture2D" uid="uid://bshbknecwd6b" path="res://assets/UI/crosshair025.png" id="2_svc83"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ql478"]
-bg_color = Color(0.459302, 0.485339, 0.515013, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ehdy"]
 
-[node name="Inventory_GUI" type="Control" node_paths=PackedStringArray("InventoryGrid", "selector")]
+[node name="Inventory_GUI" type="Control" unique_id=1198117298 node_paths=PackedStringArray("InventoryGrid", "selector")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +19,7 @@ CollisionMask = 1
 InventoryGrid = NodePath("AspectRatioContainer/Panel/MarginContainer/GridContainer")
 selector = NodePath("AspectRatioContainer/Panel/MarginContainer/GridContainer/Selector")
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=1501208325]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,20 +29,11 @@ grow_vertical = 2
 ratio = 1.8
 alignment_vertical = 0
 
-[node name="Panel" type="Panel" parent="AspectRatioContainer"]
+[node name="Panel" type="Panel" parent="AspectRatioContainer" unique_id=1751876925]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ql478")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7ehdy")
 
-[node name="TextureRect" type="TextureRect" parent="AspectRatioContainer/Panel"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.996
-offset_right = 1.0
-offset_bottom = 7.60791
-texture = ExtResource("2_a6si2")
-
-[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer/Panel" unique_id=1086756850]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.1
@@ -57,14 +46,14 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="GridContainer" type="GridContainer" parent="AspectRatioContainer/Panel/MarginContainer"]
+[node name="GridContainer" type="GridContainer" parent="AspectRatioContainer/Panel/MarginContainer" unique_id=1684771212]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 5
 theme_override_constants/v_separation = 5
 columns = 4
 
-[node name="Selector" type="Sprite2D" parent="AspectRatioContainer/Panel/MarginContainer/GridContainer"]
+[node name="Selector" type="Sprite2D" parent="AspectRatioContainer/Panel/MarginContainer/GridContainer" unique_id=1742273872]
 visible = false
 modulate = Color(0.854338, 1, 0.991613, 1)
 z_index = 1

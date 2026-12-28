@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dflopva0s5log"]
+[gd_scene format=3 uid="uid://dflopva0s5log"]
 
 [ext_resource type="Script" uid="uid://bar12mxj1fjpa" path="res://globals/global_audio_manager.gd" id="1_lwpnn"]
 [ext_resource type="Script" uid="uid://c6faqjlevham2" path="res://scenes/custom_resources/sound_effect.gd" id="2_mcrea"]
@@ -12,7 +12,6 @@
 
 [sub_resource type="Resource" id="Resource_p2j3o"]
 script = ExtResource("2_mcrea")
-type = 0
 bus = "SFX"
 sound_effect_array = Array[AudioStream]([ExtResource("3_5weqb"), ExtResource("4_irr0y"), ExtResource("6_0fe4a")])
 limit = 5
@@ -26,10 +25,6 @@ script = ExtResource("2_mcrea")
 type = 1
 bus = "SFX"
 sound_effect_array = Array[AudioStream]([ExtResource("7_l06y1")])
-limit = 1
-volume = 0
-pitch_scale = 1.0
-pitch_randomness = 0.0
 metadata/_custom_type_script = "uid://c6faqjlevham2"
 
 [sub_resource type="Resource" id="Resource_0dw3s"]
@@ -39,7 +34,6 @@ bus = "SFX"
 sound_effect_array = Array[AudioStream]([ExtResource("8_0fe4a"), ExtResource("9_l06y1"), ExtResource("10_p2j3o")])
 limit = 3
 volume = -10
-pitch_scale = 1.0
 pitch_randomness = 0.2
 metadata/_custom_type_script = "uid://c6faqjlevham2"
 
@@ -47,14 +41,10 @@ metadata/_custom_type_script = "uid://c6faqjlevham2"
 script = ExtResource("2_mcrea")
 type = 3
 bus = "Music"
-sound_effect_array = Array[AudioStream]([])
-limit = 1
 volume = -20
-pitch_scale = 1.0
-pitch_randomness = 0.0
 metadata/_custom_type_script = "uid://c6faqjlevham2"
 
-[node name="GlobalAudioManager" type="Node3D"]
+[node name="GlobalAudioManager" type="Node3D" unique_id=2064168592]
 script = ExtResource("1_lwpnn")
 sound_effect_dict = Dictionary[int, ExtResource("2_mcrea")]({
 0: SubResource("Resource_p2j3o"),

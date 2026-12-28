@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=4 uid="uid://dlgg10gs2ba7i"]
+[gd_scene format=4 uid="uid://dlgg10gs2ba7i"]
 
 [ext_resource type="Texture2D" uid="uid://cqxys502v7tli" path="res://assets/items/textures/inventory_items_texture_MAT_adrenaline_AlbedoTransparency.png" id="1_37bvh"]
 [ext_resource type="Texture2D" uid="uid://c4n5uxdxlmqxl" path="res://assets/items/textures/inventory_items_texture_MAT_adrenaline_MetallicSmoothness.png" id="2_kssfn"]
@@ -46,6 +46,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pqhie")
 
-[node name="Model" type="MeshInstance3D"]
+[node name="Model" type="MeshInstance3D" unique_id=889946364]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 mesh = SubResource("ArrayMesh_vherd")

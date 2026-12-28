@@ -16,13 +16,17 @@ func _ready() -> void:
 	EventBus.use_equipped_item.connect(UseItemAtSlot.bind())
 	
 	for i in ItemSlotsCount:
-		var slot = InventorySlotPrefab.instantiate() as InventorySlot
+		var slot : InventorySlot = InventorySlotPrefab.instantiate() as InventorySlot
 		InventoryGrid.add_child(slot)
 		slot.InventorySlotID = i
 		slot.OnItemDropped.connect(ItemDroppedOnSlot.bind())
 		InventorySlots.append(slot)
+	
+	LimboConsole.register_command(give, "give item", "add item to inventory or drop")
+	LimboConsole.add_argument_autocomplete_source("give item", 0,
+		func(): return ItemDatabase.items.keys() )
 
-func PickupItem(item : ItemData): #handled by signal from interactionArea
+func PickupItem(item : ItemData) -> void: #handled by signal from interactionArea
 	for slot in InventorySlots:
 		if(slot.SlotFilled):
 			
@@ -39,8 +43,8 @@ func PickupItem(item : ItemData): #handled by signal from interactionArea
 func UseItemAtSlot(index : int) -> void:
 	if index < 0 || index >= InventorySlots.size() || !InventorySlots[index].SlotData: return
 	
-	var slot = InventorySlots[index]
-	slot.SlotData.use_item(Global.player)
+	var slot : InventorySlot = InventorySlots[index]
+	slot.SlotData.use_item(Player.player)
 	
 	if !InventorySlots[index].SlotData.Consumable: return
 	
@@ -51,12 +55,12 @@ func UseItemAtSlot(index : int) -> void:
 	slot.deplete_stack()
 	selector.hide() 
 
-func ItemDroppedOnSlot(fromSlotID : int, toSlotID : int): #drop on slot, full or empty
-	var toSlotItem = InventorySlots[toSlotID].SlotData
-	var fromSlotItem = InventorySlots[fromSlotID].SlotData
+func ItemDroppedOnSlot(fromSlotID : int, toSlotID : int) -> void: #drop on slot, full or empty
+	var toSlotItem : ItemData = InventorySlots[toSlotID].SlotData
+	var fromSlotItem : ItemData = InventorySlots[fromSlotID].SlotData
 	
-	var toSlotStack = InventorySlots[toSlotID].stack
-	var fromSlotStack = InventorySlots[fromSlotID].stack
+	var toSlotStack : int = InventorySlots[toSlotID].stack
+	var fromSlotStack : int = InventorySlots[fromSlotID].stack
 	
 	InventorySlots[toSlotID].FillSlot(fromSlotItem, fromSlotStack)
 	InventorySlots[fromSlotID].FillSlot(toSlotItem, toSlotStack)
@@ -65,8 +69,14 @@ func ItemDroppedOnSlot(fromSlotID : int, toSlotID : int): #drop on slot, full or
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 	return typeof(data) == TYPE_DICTIONARY and data["Type"] == "Item"
 
-func SelectItem(slot):
-	var selected_index = slot.InventorySlotID
+func SelectItem(slot : InventorySlot) -> void:
+	var selected_index : int = slot.InventorySlotID
 	selector.global_position = InventorySlots[selected_index].global_position + Vector2(60, 60)
 	selector.show()
 	
+func give(item_name : String, quantity : int = 1) -> void:
+	for i in range(quantity):
+		var item : ItemData = ItemDatabase.items[item_name]
+		PickupItem(item)
+	LimboConsole.info(str(quantity) + " " + item_name + " given.")
+		

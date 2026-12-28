@@ -18,9 +18,9 @@ enum ITEM_TYPE {INVENTORY, ARTIFACT, INSTANT_TRIGGER,}
 @export var WorldPrefab : PackedScene 
 @export var ViewModel : PackedScene 
 
-func use_item(target):
+func use_item(target : Node) -> void:
 	apply_effects(target)
 	EventBus.item_used.emit(self)
 	
-func apply_effects(target): 
+func apply_effects(target : Node) -> void: 
 	EventBus.effects_applied.emit(target, ItemEffects) #effect manager 

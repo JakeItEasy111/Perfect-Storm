@@ -1,7 +1,7 @@
 extends Node3D
 
 #signals
-signal sound_effect_played(type)
+signal sound_effect_played(type : SoundEffect.SOUND_EFFECT_TYPE)
 
 # SFX Variables 
 @export var sound_effect_dict : Dictionary[SoundEffect.SOUND_EFFECT_TYPE, SoundEffect]
@@ -21,7 +21,7 @@ var music_fade_duration : float = 2.0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in music_audio_player_count:
-		var player = AudioStreamPlayer.new()
+		var player : AudioStreamPlayer = AudioStreamPlayer.new()
 		add_child(player)
 		player.bus = music_bus 
 		music_players.append(player)
@@ -42,19 +42,19 @@ func play_music(_audio : AudioStream, type : SoundEffect.SOUND_EFFECT_TYPE, star
 	current_player.stream = _audio
 	play_fade_in(current_player, start_pos)
 	
-	var old_player = music_players[1]
+	var old_player : AudioStreamPlayer = music_players[1]
 	if current_music_player == 1: 
 		old_player = music_players[0]
 	stop_fade_out(old_player)
 
 func play_fade_in(player : AudioStreamPlayer, start_pos : float = 0.0) -> void:
-	var volume = player.volume_db
+	var volume : float = player.volume_db
 	player.volume_db = -40
 	player.play(start_pos)
 	var tween : Tween = create_tween()
 	tween.tween_property(player, 'volume_db', volume, music_fade_duration)
 
-func stop_fade_out(player: AudioStreamPlayer, start_pos : float = 0.0) -> void: 
+func stop_fade_out(player: AudioStreamPlayer, _start_pos : float = 0.0) -> void: 
 	var tween : Tween = create_tween()
 	tween.tween_property(player, 'volume_db', -40, music_fade_duration)
 	await tween.finished
@@ -62,12 +62,12 @@ func stop_fade_out(player: AudioStreamPlayer, start_pos : float = 0.0) -> void:
 
 ### SOUND EFFECTS ###
 
-func play_3d_audio_at_location(location : Node, type : SoundEffect.SOUND_EFFECT_TYPE, sound_index : int = -1): 
+func play_3d_audio_at_location(location : Node, type : SoundEffect.SOUND_EFFECT_TYPE, sound_index : int = -1) -> void: 
 	if sound_effect_dict.has(type):
 		var sound_effect_setting : SoundEffect = sound_effect_dict[type]
 		if sound_effect_setting.has_open_limit():
 			sound_effect_setting.change_audio_count(1)
-			var new_3d_audio = AudioStreamPlayer3D.new()
+			var new_3d_audio : AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 			location.add_child(new_3d_audio)
 			
 			if sound_index == -1:
@@ -87,12 +87,12 @@ func play_3d_audio_at_location(location : Node, type : SoundEffect.SOUND_EFFECT_
 	else:
 		push_error("Sound Effect Type does not exist")
 	
-func play_audio(type : SoundEffect.SOUND_EFFECT_TYPE, sound_index : int = -1):
+func play_audio(type : SoundEffect.SOUND_EFFECT_TYPE, sound_index : int = -1) -> void:
 	if sound_effect_dict.has(type):
 		var sound_effect_setting : SoundEffect = sound_effect_dict[type]
 		if sound_effect_setting.has_open_limit():
 			sound_effect_setting.change_audio_count(1)
-			var new_audio = AudioStreamPlayer.new()
+			var new_audio : AudioStreamPlayer = AudioStreamPlayer.new()
 			add_child(new_audio)
 			
 			if sound_index == -1:

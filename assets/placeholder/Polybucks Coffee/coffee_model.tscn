@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://df5pg7dg5rsju"]
+[gd_scene format=4 uid="uid://df5pg7dg5rsju"]
 
 [ext_resource type="Texture2D" uid="uid://bb47tunuw3s0u" path="res://assets/placeholder/Polybucks Coffee/textures/D_CoffeePolybucks.png" id="1_8oqey"]
 
@@ -24,7 +24,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[node name="CoffeePolybucks" type="MeshInstance3D"]
+[node name="CoffeePolybucks" type="MeshInstance3D" unique_id=312346769]
 transform = Transform3D(10, 0, 0, 0, 10, -4.37115e-07, 0, 4.37115e-07, 10, 0, 0, 0)
 mesh = SubResource("ArrayMesh_stk2f")
-skeleton = NodePath("")

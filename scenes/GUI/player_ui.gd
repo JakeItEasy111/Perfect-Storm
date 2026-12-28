@@ -4,12 +4,12 @@ extends Control
 @onready var pda_hint: TextureRect = $PDAHint
 @onready var action_progress_bar: TextureProgressBar = $ActionProgressBar
 @onready var action_progress_timer: Timer = $ActionProgressBar/ActionProgressTimer
-@onready var equipped_item : Node = Global.player.equipment_component
+@onready var equipped_item : Node = Player.player.equipment_component
 
 @onready var temp_hp: Label = $TempHP
 
-var can_charge = true
-var charging = false 
+var can_charge : bool = true
+var charging : bool = false 
 var ui_fade_speed := 0.33
 
 func _ready() -> void:
@@ -23,13 +23,13 @@ func _process(_delta: float) -> void:
 			EventBus.action_timer_complete.emit()
 			charging = false
 	
-func _on_player_pda_use(open) -> void:
+func _on_player_pda_use(open : bool) -> void:
 	if(!open):
 		self.hide()
 	else:
 		self.show()
 
-func begin_action(duration):
+func begin_action(duration : float) -> void:
 	if can_charge and duration > 0:
 		charging = true 
 		action_progress_bar.tint_progress = Color.WHITE
@@ -39,14 +39,14 @@ func begin_action(duration):
 		action_progress_bar.show()
 		action_progress_timer.start()
 	
-func end_action():
+func end_action() -> void:
 	if can_charge:
 		can_charge = false
 		charging = false
-		var progress_remaining = action_progress_bar.value
+		var progress_remaining := action_progress_bar.value
 		action_progress_timer.stop()
 		action_progress_bar.value = progress_remaining
-		var tween = get_tree().create_tween()
+		var tween := get_tree().create_tween()
 		tween.tween_property(action_progress_bar, "tint_progress", Color(1, 0, 0, 0), ui_fade_speed)
 		await get_tree().create_timer(ui_fade_speed).timeout
 		action_progress_bar.hide()
